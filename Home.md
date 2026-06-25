@@ -36,7 +36,7 @@ clinical history, …).
 | Source format | Page | Targets | Status |
 | ------------- | ---- | ------- | ------ |
 | Nihon Kohden `.DAT` (PEC) | [nihon-kohden.md](nihon-kohden.md) | FDA, DICOM, PDF | ✅ Written |
-| Philips SierraECG XML | [philips.md](philips.md) | FDA, DICOM, PDF | ✅ Written |
+| Philips SierraECG XML | [Philips SierraECG XML](Philips SierraECG XML) | FDA, DICOM, PDF | ✅ Written |
 | Mindray BeneHeart `.PAT` | [mindray.md](mindray.md) | FDA, DICOM, PDF | ✅ Written |
 | GE MUSE XML | _todo_ | FDA, DICOM, PDF | ⬜ |
 
