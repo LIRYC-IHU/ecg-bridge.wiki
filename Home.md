@@ -39,6 +39,7 @@ clinical history, …).
 | Philips SierraECG XML | [Philips SierraECG XML](philips-sierraECG-xml) | FDA, DICOM, PDF | ✅ Written |
 | Mindray BeneHeart `.PAT` | [Mindray](mindray) | FDA, DICOM, PDF | ✅ Written |
 | GE MUSE XML | [Muse](muse) | FDA, DICOM, PDF | ✅ Written|
+| Fukuda `.ECG` | [Fukuda](fukuda) | FDA, DICOM, PDF | ✅ Written |
 
 ## Template for a new page
 
