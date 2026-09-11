@@ -66,7 +66,7 @@ stored.
 | Device model | `"FX-…"` ASCII scan — `findDeviceModel` parser.go:119 | `ManufacturerModelName` |
 | Patient name | null-terminated ASCII at `1650` `[RE]` — `readCString` parser.go | `<name>` demographics |
 | Patient ID | leading token of the ASCII field at `688` `[RE]` | `PatientID` |
-| Sex | BE uint16 at `1604` `[RE]` (1=Male, 2=Female) | `administrativeGenderCode` |
+| Sex | BE uint16 at `1604` `[RE]` (1=Male; **2=Female assumed**, unverified) | `administrativeGenderCode` |
 | Birth date | BE uint16 year/month/day at `1610`/`1612`/`1614` `[RE]` | `birthTime` (YYYYMMDD) |
 
 All demographic reads (`fillDemographics` parser.go) are printable/range-checked; a mismatch yields an empty field, so a firmware whose layout differs simply omits the value rather than emitting garbage. Missing fields can still be supplied via `--metadata-json` injection.
@@ -132,6 +132,8 @@ catalogue (147 codes, EN/FR) — `statementText` lang.go:46, data in
 - Demographic offsets (name, ID, sex, birth date) are fixed and `[RE]`; they
   hold across the reference set but can shift on another firmware. Reads are
   validated, and any field can be overridden via `--metadata-json`.
+- Sex code `2 = Female` is **assumed** by convention: every reference recording
+  is Male (`1`), so only `1 = Male` is confirmed. Recheck if a female file exists.
 - Interpretive statements are wired but untested on a file that actually carries
   a section-8 code (the reference set has none).
 
