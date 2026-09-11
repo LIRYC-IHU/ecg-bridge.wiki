@@ -64,7 +64,12 @@ stored.
 | ----- | ------ | ----------- |
 | Acquisition datetime | 6× BE uint16 (Y, M, D, h, m, s), scanned `[RE]` — `findDatetime` parser.go:57 | `effectiveTime` / StudyDate+Time |
 | Device model | `"FX-…"` ASCII scan — `findDeviceModel` parser.go:119 | `ManufacturerModelName` |
-| Patient name / ID / sex / DOB | not reliably located; supply via `--metadata-json` injection | demographics |
+| Patient name | null-terminated ASCII at `1650` `[RE]` — `readCString` parser.go | `<name>` demographics |
+| Patient ID | leading token of the ASCII field at `688` `[RE]` | `PatientID` |
+| Sex | BE uint16 at `1604` `[RE]` (1=Male, 2=Female) | `administrativeGenderCode` |
+| Birth date | BE uint16 year/month/day at `1610`/`1612`/`1614` `[RE]` | `birthTime` (YYYYMMDD) |
+
+All demographic reads (`fillDemographics` parser.go) are printable/range-checked; a mismatch yields an empty field, so a firmware whose layout differs simply omits the value rather than emitting garbage. Missing fields can still be supplied via `--metadata-json` injection.
 
 ### Measurement block `[RE]`
 
@@ -124,8 +129,9 @@ catalogue (147 codes, EN/FR) — `statementText` lang.go:46, data in
   them. The `0xFF`-run + plausibility gate is the most robust locator.
 - P-wave / T-wave axes and amplitude measurements (SV1, RV5, R+S) are present in
   the header but **not yet mapped**.
-- Patient name / ID / sex / DOB are not reliably located — inject them via
-  `--metadata-json` when needed.
+- Demographic offsets (name, ID, sex, birth date) are fixed and `[RE]`; they
+  hold across the reference set but can shift on another firmware. Reads are
+  validated, and any field can be overridden via `--metadata-json`.
 - Interpretive statements are wired but untested on a file that actually carries
   a section-8 code (the reference set has none).
 
